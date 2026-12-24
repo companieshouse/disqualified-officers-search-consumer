@@ -128,6 +128,18 @@ variable "disqualified_officers_search_consumer_version" {
   description = "The version of the disqualified_officers_search_consumer container to run."
 }
 
+variable "create_old_kafka_service" {
+  type        = bool
+  description = "Whether to create the old Kafka ECS service alongside the upgraded one."
+  default     = false
+}
+
+variable "disqualified_officers_search_consumer_old_kafka_version" {
+  type        = string
+  description = "The container image version for the old Kafka service."
+  default     = ""
+}
+
 variable "task_healthcheck_interval" {
   type        = number
   description = "Health check interval configuration for ECS task definitions."
